@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab",
-      "source": {
-        "revision": "e82a0190922524cf08b24b0334ae1e12e146de6b",
-        "path": "README.md",
-        "sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
-        "authors": [
-          "Amr Ali Abdulkader Al-Maktry",
-          "Gülizar Günay"
-        ],
-        "locator": "Page 18, Question Five dot Eight and Definition Five dot Six. The evaluation convention is on pages 16 and 17.",
-        "prior_credit": "Al-Maktry and Günay proved the two-variable case and the case of full upper triangular matrix algebras over finite fields. Trureturing refuted the general claim with a three-variable example over the field with two elements."
-      },
       "reading": {
         "en": {
           "statement": "Evaluate each monomial by multiplying the variable powers in increasing index order. For a finite set of exponent vectors $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ and coefficients $c_\\alpha\\in R$, put\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$\nDefine the set of scalar null polynomials by\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\text{ for every }a\\in A^k\\}.\n$$\nIs $N_R^{(k)}(A)$ always an ideal of $R[x_1,\\ldots,x_k]$?",
@@ -36,7 +23,44 @@
           "title": "按固定顺序求值的标量零多项式是否构成理想？",
           "value": "若零多项式集合构成理想，多项式乘法就能传到诱导相同函数的等价类上。原题询问在按固定顺序求值时，这一商环构造是否适用于每个非交换代数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Three variables are included. The paper proves the two-variable case separately. Its standing nonzero-ring convention follows from noncommutativity of the algebra and the unital scalar map. Empty support represents the zero polynomial.",
+        "correspondence": {
+          "conclusion": "The target asks for an ideal of the commutative scalar polynomial ring whose carrier is exactly the set of polynomials with zero ordered evaluation at every tuple.",
+          "correspondence": "The coefficient sum ranges over finite support. The algebra map sends the coefficients to central scalars. The list indexed by the finite ordinal places the powers in source order, with the first paper index represented by zero.",
+          "definitions": "Convention Five dot One on pages sixteen and seventeen prescribes the increasing index order. Definition Five dot Six on page eighteen takes all scalar polynomials vanishing on every tuple in the algebra.",
+          "hypotheses": "The target quantifies over a natural variable count at least three, a commutative ring and an associative unital algebra. A pair of elements with unequal products in the two orders witnesses noncommutativity.",
+          "reviewer": "site-review-UYghGNdDSDvdptfRf21NSrNW1j6ZbpZvS_ObjmcjSeU",
+          "scope": "The target registers the general ideal question repeated in the introduction. The two-variable theorem and the theorem for full upper triangular matrices over finite fields supply proved background. The fixed team declaration refutes the general assertion.",
+          "source_statement": "Page eighteen, Question Five dot Eight, asks for the ideal property for every variable count at least three, every commutative scalar ring and every noncommutative algebra over that ring."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines ordered evaluation directly from polynomial coefficients, the algebra map and an ordered list product. The fixed team theorem belongs to a separate disproof submission.",
+        "domains": "The data are a natural number of variables, two carriers in Lean’s base type universe with the indicated ring and algebra structures, and tuples indexed by the finite ordinal. The coefficients belong to the commutative base ring.",
+        "evidence": {
+          "audit_sha256": "5ff1c6488fe718296292acde93020ddc187a38702f0235b4e2659f81f7172763",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba483a66368785a8c47f1c12f6eafb1dfa2952e6417f65da7072c7ac1ecf2d6c"
+        },
+        "nonvacuity": "The cited finite path algebra over the field with two elements supplies an admissible three-variable instance, a polynomial vanishing on every tuple, and a multiple with a nonzero value.",
+        "preparer": "site-publication-e82a0190922524cf08b24b0334ae1e12e146de6b",
+        "reviewer": "site-review-UYghGNdDSDvdptfRf21NSrNW1j6ZbpZvS_ObjmcjSeU",
+        "source_sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
+        "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab"
+      },
+      "source": {
+        "authors": [
+          "Amr Ali Abdulkader Al-Maktry",
+          "Gülizar Günay"
+        ],
+        "locator": "Page 18, Question Five dot Eight and Definition Five dot Six. The evaluation convention is on pages 16 and 17.",
+        "path": "README.md",
+        "prior_credit": "Al-Maktry and Günay proved the two-variable case and the case of full upper triangular matrix algebras over finite fields. Trureturing refuted the general claim with a three-variable example over the field with two elements.",
+        "revision": "e82a0190922524cf08b24b0334ae1e12e146de6b",
+        "sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9"
+      },
+      "state": "ready",
+      "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab"
     }
   }
 }

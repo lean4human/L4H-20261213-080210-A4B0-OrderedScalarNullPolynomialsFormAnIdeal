@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes three. Noncommutativity excludes the zero algebra. A unital map from a zero ring would force the algebra to be zero, so both rings meet the paper’s standing convention.",
+      "clause": "parameters",
+      "conclusion": "For each admissible choice of count, ring and algebra, the claim asks for an ideal with the prescribed null-polynomial carrier.",
+      "definitions": "CommRing specifies the commutative base with identity. Ring and Algebra specify the associative unital algebra and its central scalar map.",
+      "dependencies": "Mathlib supplies natural numbers, the ring and algebra structures, and multiplication. This clause uses only those structures and the variable bound.",
+      "hypotheses": "The count is at least three. Two elements with unequal products in the two orders witness noncommutativity of the algebra.",
+      "nonvacuity": "The registered three-variable path algebra over the field with two elements shows that all the hypotheses can be satisfied together.",
+      "quantifiers": "The count and both carriers are universally quantified. The variable bound and the witness to noncommutativity are antecedents for each instance.",
+      "scope_and_credit": "These are the parameters of Al-Maktry and Günay’s Question Five dot Eight, with the standing convention in their preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar map can have a kernel. The source and target use coefficients in the base ring and apply the map during evaluation.",
+      "clause": "scalar-polynomial-ring",
+      "conclusion": "The ideal is sought in the commutative scalar polynomial ring, and evaluation of a term uses the coefficient image in the algebra.",
+      "definitions": "The multivariate polynomial type has commuting variables. The algebra map sends its scalar coefficients into the center of the algebra.",
+      "dependencies": "Mathlib provides the polynomial and coefficient representations. The centrality of the scalar map follows from the Algebra instance.",
+      "hypotheses": "The base ring is commutative and the algebra structure supplies central unital scalars. The substitution values are elements of the given algebra.",
+      "nonvacuity": "Constant polynomials and individual variables are defined for every admissible choice, including the cited three-variable example.",
+      "quantifiers": "For each permitted ring and algebra, every polynomial uses coefficients in that base ring and variables indexed by the chosen number of coordinates.",
+      "scope_and_credit": "Convention Five dot One and Question Five dot Eight use scalar coefficients. Remark Five dot Nine treats coefficients in the noncommutative ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero exponents give identity factors and coefficients outside the support contribute zero. Paper indices start at one and Lean indices at zero, preserving order.",
+      "clause": "ordered-evaluation",
+      "conclusion": "The resulting element of the algebra is the ordered substitution prescribed by Convention Five dot One.",
+      "definitions": "Each term is the scalar coefficient image times the product of variable powers from first index to last. List ofFn forms the ordered list.",
+      "dependencies": "Evaluation uses Mathlib’s finite support sum, algebra map and list product, with products taken in the given possibly noncommutative ring.",
+      "hypotheses": "Exponents are nonnegative integers and a tuple has an entry for every variable. Associative unital multiplication defines powers and ordered products.",
+      "nonvacuity": "Every tuple can be used, including the zero tuple and tuples with noncommuting entries. Noncommuting entries make the prescribed order material.",
+      "quantifiers": "Evaluation is defined for every polynomial and every tuple. The sum covers finite coefficient support, and each factor list includes every variable index.",
+      "scope_and_credit": "This is the substitution rule in Al-Maktry and Günay’s Convention Five dot One on pages sixteen and seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial satisfies the condition via the empty coefficient sum. A single tuple with nonzero evaluation excludes a polynomial from this set.",
+      "clause": "null-polynomial-carrier",
+      "conclusion": "The set comprehension specifies the null polynomials of the paper’s Definition Five dot Six.",
+      "definitions": "A scalar polynomial belongs to the set exactly when its prescribed ordered evaluation is zero everywhere on that tuple domain.",
+      "dependencies": "This clause uses the local ordered evaluator, the zero of the algebra and set comprehension over the scalar polynomial ring.",
+      "hypotheses": "The carrier uses the same scalar ring, algebra structure and variable count as the surrounding question.",
+      "nonvacuity": "The tuple domain contains the tuple with every entry zero. The fixed example supplies a null polynomial and a tuple separating its multiple.",
+      "quantifiers": "For each polynomial, vanishing must hold for every tuple in the algebra. The tuple domain is the full finite Cartesian power of the algebra.",
+      "scope_and_credit": "The authors’ Definition Five dot Six specifies universal vanishing on the full algebra, as encoded by the frozen carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three variables are included. The two-variable theorem and the theorem for full upper triangular matrices apply within their respective scopes.",
+      "clause": "ideal-property",
+      "conclusion": "An ideal with exactly the prescribed carrier is the assertion that the null set is an ideal of the scalar polynomial ring.",
+      "definitions": "An ideal in the commutative polynomial ring is an additive subgroup closed under multiplication by arbitrary elements of the ring.",
+      "dependencies": "The target uses Mathlib’s Ideal and its set coercion. The separate formal disproof uses the cited upstream closure contradiction.",
+      "hypotheses": "The conclusion uses the full common hypotheses and the null set for all ordered substitutions in that same algebra.",
+      "nonvacuity": "The carrier equality constrains the ideal witness. In the fixed example a null polynomial lies in any proposed carrier, and its multiple violates closure.",
+      "quantifiers": "The ideal is existentially quantified for each admissible count, base ring and algebra. The equality specifies its carrier for every scalar polynomial.",
+      "scope_and_credit": "Al-Maktry and Günay posed the universal ideal question. The fixed three-variable refutation of that assertion is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba483a66368785a8c47f1c12f6eafb1dfa2952e6417f65da7072c7ac1ecf2d6c",
+  "repository": "lean4human/L4H-20261213-080210-A4B0-OrderedScalarNullPolynomialsFormAnIdeal",
+  "reviewer_operation": "site-review-UYghGNdDSDvdptfRf21NSrNW1j6ZbpZvS_ObjmcjSeU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on page three repeats Question Five dot Eight on page eighteen. The preliminaries on page four give the standing nonzero-ring convention, implied here by noncommutativity and a unital scalar map. The question supplies the bound, ring, algebra and ideal conclusion. Convention Five dot One and Definition Five dot Six supply the ordered coefficient sum and universal vanishing. The five clauses cover these components and the exact ideal carrier. Theorems Five dot Seven and Six dot Six are proved cases, and Remark Five dot Nine records a known result for a different coefficient ring. The team refutation of the general ideal assertion is credited separately.",
+  "source_digest": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
+  "target_id": "proposition"
+}
