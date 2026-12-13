@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 3$ be an integer, $R$ a commutative ring with identity, and $A$ an associative unital noncommutative $R$-algebra.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (k : ℕ), 3 ≤ k → ∀ (R A : Type) [CommRing R] [Ring A] [Algebra R A],\n    (∃ a b : A, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\iota\\colon R\\to A$ for its central scalar map. The variables of $R[x_1,\\ldots,x_k]$ commute.",
+      "id": "scalar-polynomial-ring",
+      "lean_fragment": "  ∀ (k : ℕ), 3 ≤ k → ∀ (R A : Type) [CommRing R] [Ring A] [Algebra R A],\n    (∃ a b : A, a * b ≠ b * a) →\n    let orderedEval (x : Fin k → A) (p : MvPolynomial (Fin k) R) : A :=\n      p.coeff.sum fun m c => algebraMap R A c * (List.ofFn fun i => x i ^ m i).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Evaluate each monomial by multiplying the variable powers in increasing index order. For a finite set of exponent vectors $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ and coefficients $c_\\alpha\\in R$, put\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$",
+      "id": "ordered-evaluation",
+      "lean_fragment": "    let orderedEval (x : Fin k → A) (p : MvPolynomial (Fin k) R) : A :=\n      p.coeff.sum fun m c => algebraMap R A c * (List.ofFn fun i => x i ^ m i).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the set of scalar null polynomials by\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\text{ for every }a\\in A^k\\}.\n$$",
+      "id": "null-polynomial-carrier",
+      "lean_fragment": "      (I : Set (MvPolynomial (Fin k) R)) = {p | ∀ x : Fin k → A, orderedEval x p = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N_R^{(k)}(A)$ always an ideal of $R[x_1,\\ldots,x_k]$?",
+      "id": "ideal-property",
+      "lean_fragment": "    ∃ I : Ideal (MvPolynomial (Fin k) R),\n      (I : Set (MvPolynomial (Fin k) R)) = {p | ∀ x : Fin k → A, orderedEval x p = 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e82a0190922524cf08b24b0334ae1e12e146de6b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the authors’ universal ideal question using the central scalar map and the prescribed variable order. It characterizes membership in the proposed ideal by vanishing at every tuple. The cited refutation exhibits a scalar null polynomial whose product with the middle variable has a nonzero value.",
+      "credit": "Amr Ali Abdulkader Al-Maktry and Gülizar Günay posed Question Five dot Eight in the first preprint of Scalar polynomial functions of triangular matrices over finite fields. They proved the two-variable result and the finite-field result for full upper triangular matrix algebras. Trureturing supplied the formal three-variable refutation over the field with two elements.",
+      "motivation": "The authors proved that scalar null polynomials form an ideal in two variables. With more variables, ordered substitution into a noncommutative algebra makes ideal closure a separate question. When it holds, polynomial multiplication descends to classes of polynomials that induce the same function.",
+      "statement": "Evaluate each monomial by multiplying the variable powers in increasing index order. For a finite set of exponent vectors $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ and coefficients $c_\\alpha\\in R$, put\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$\nDefine the set of scalar null polynomials by\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\text{ for every }a\\in A^k\\}.\n$$\nIs $N_R^{(k)}(A)$ always an ideal of $R[x_1,\\ldots,x_k]$?",
+      "title": "Do ordered scalar null polynomials form an ideal?"
+    },
+    "zh": {
+      "contribution": "Lean 目标通过中心标量映射和按变量下标递增的求值次序表述原作者的全称理想命题。理想的成员恰为在代数中每个元组上求值都为零的标量多项式。所引否证给出一个标量零多项式，它乘以中间变量后存在非零求值。",
+      "credit": "Amr Ali Abdulkader Al-Maktry 和 Gülizar Günay 在《有限域上三角矩阵的标量多项式函数》预印本第一版提出问题五点八。他们证明了两变量情形及有限域上全上三角矩阵代数的情形。Trureturing 给出了二元域上的三变量形式化否证。",
+      "motivation": "原作者证明了两变量情形下标量零多项式构成理想。变量更多时，在非交换代数中按固定次序代入，需要另外判断理想的乘法封闭性。理想性质成立时，多项式乘法可下传至诱导同一函数的等价类。",
+      "statement": "对每个单项式，按变量下标从小到大的顺序相乘各变量的幂。设 $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ 为有限指数向量集，系数 $c_\\alpha\\in R$，令\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$\n将标量零多项式的集合定义为\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\ \\text{对每个 }a\\in A^k\\text{ 都成立}\\}.\n$$\n$N_R^{(k)}(A)$ 是否总是 $R[x_1,\\ldots,x_k]$ 的理想？",
+      "title": "按固定顺序求值的标量零多项式是否构成理想？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080210-A4B0-OrderedScalarNullPolynomialsFormAnIdeal",
+  "review_scope": {
+    "boundary_cases": "Three variables are included. The paper proves the two-variable case separately. Its standing nonzero-ring convention follows from noncommutativity of the algebra and the unital scalar map. Empty support represents the zero polynomial.",
+    "correspondence": {
+      "conclusion": "The target asks for an ideal of the commutative scalar polynomial ring whose carrier is exactly the set of polynomials with zero ordered evaluation at every tuple.",
+      "correspondence": "The coefficient sum ranges over finite support. The algebra map sends the coefficients to central scalars. The list indexed by the finite ordinal places the powers in source order, with the first paper index represented by zero.",
+      "definitions": "Convention Five dot One on pages sixteen and seventeen prescribes the increasing index order. Definition Five dot Six on page eighteen takes all scalar polynomials vanishing on every tuple in the algebra.",
+      "hypotheses": "The target quantifies over a natural variable count at least three, a commutative ring and an associative unital algebra. A pair of elements with unequal products in the two orders witnesses noncommutativity.",
+      "reviewer": "site-review-UYghGNdDSDvdptfRf21NSrNW1j6ZbpZvS_ObjmcjSeU",
+      "scope": "The target registers the general ideal question repeated in the introduction. The two-variable theorem and the theorem for full upper triangular matrices over finite fields supply proved background. The fixed team declaration refutes the general assertion.",
+      "source_statement": "Page eighteen, Question Five dot Eight, asks for the ideal property for every variable count at least three, every commutative scalar ring and every noncommutative algebra over that ring."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines ordered evaluation directly from polynomial coefficients, the algebra map and an ordered list product. The fixed team theorem belongs to a separate disproof submission.",
+    "domains": "The data are a natural number of variables, two carriers in Lean’s base type universe with the indicated ring and algebra structures, and tuples indexed by the finite ordinal. The coefficients belong to the commutative base ring.",
+    "nonvacuity": "The cited finite path algebra over the field with two elements supplies an admissible three-variable instance, a polynomial vanishing on every tuple, and a multiple with a nonzero value.",
+    "preparer": "site-publication-e82a0190922524cf08b24b0334ae1e12e146de6b",
+    "reviewer": "site-review-UYghGNdDSDvdptfRf21NSrNW1j6ZbpZvS_ObjmcjSeU",
+    "source_sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
+    "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amr Ali Abdulkader Al-Maktry",
+      "Gülizar Günay"
+    ],
+    "locator": "Page 18, Question Five dot Eight and Definition Five dot Six. The evaluation convention is on pages 16 and 17.",
+    "path": "README.md",
+    "prior_credit": "Al-Maktry and Günay proved the two-variable case and the case of full upper triangular matrix algebras over finite fields. Trureturing refuted the general claim with a three-variable example over the field with two elements.",
+    "revision": "e82a0190922524cf08b24b0334ae1e12e146de6b",
+    "sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9"
+  },
+  "source_digest": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
+  "sources": {
+    "README.md": {
+      "sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 3 ≤ k → ∀ (R A : Type) [CommRing R] [Ring A] [Algebra R A],\n    (∃ a b : A, a * b ≠ b * a) →\n    let orderedEval (x : Fin k → A) (p : MvPolynomial (Fin k) R) : A :=\n      p.coeff.sum fun m c => algebraMap R A c * (List.ofFn fun i => x i ^ m i).prod\n    ∃ I : Ideal (MvPolynomial (Fin k) R),\n      (I : Set (MvPolynomial (Fin k) R)) = {p | ∀ x : Fin k → A, orderedEval x p = 0}\n",
+    "state": "preparing",
+    "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab"
+  },
+  "target_id": "proposition"
+}
