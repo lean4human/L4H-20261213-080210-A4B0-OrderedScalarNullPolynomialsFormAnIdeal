@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080210-A4B0-OrderedScalarNullPolynomialsFormAnIdeal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a97da09fa275bb93a0f7bce157d4b68a0b9dbbe403f1469f56c6f09f8a3d2dab",
+      "source": {
+        "revision": "e82a0190922524cf08b24b0334ae1e12e146de6b",
+        "path": "README.md",
+        "sha256": "51f2292862e255ed5b8e293dba002c000ea83042c081f13ea6c627d27beaefa9",
+        "authors": [
+          "Amr Ali Abdulkader Al-Maktry",
+          "Gülizar Günay"
+        ],
+        "locator": "Page 18, Question Five dot Eight and Definition Five dot Six. The evaluation convention is on pages 16 and 17.",
+        "prior_credit": "Al-Maktry and Günay proved the two-variable case and the case of full upper triangular matrix algebras over finite fields. Trureturing refuted the general claim with a three-variable example over the field with two elements."
+      },
+      "reading": {
+        "en": {
+          "statement": "Evaluate each monomial by multiplying the variable powers in increasing index order. For a finite set of exponent vectors $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ and coefficients $c_\\alpha\\in R$, put\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$\nDefine the set of scalar null polynomials by\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\text{ for every }a\\in A^k\\}.\n$$\nIs $N_R^{(k)}(A)$ always an ideal of $R[x_1,\\ldots,x_k]$?",
+          "title": "Do ordered scalar null polynomials form an ideal?",
+          "value": "If the null set is an ideal, polynomial multiplication descends to classes of polynomials that induce the same function. The question asks whether this construction works for every noncommutative algebra under ordered evaluation."
+        },
+        "zh": {
+          "statement": "对每个单项式，按变量下标从小到大的顺序相乘各变量的幂。设 $S\\subseteq\\mathbb{Z}_{\\ge 0}^k$ 为有限指数向量集，系数 $c_\\alpha\\in R$，令\n$$\nf=\\sum_{\\alpha\\in S}c_\\alpha x_1^{\\alpha_1}\\cdots x_k^{\\alpha_k},\n\\qquad\n\\operatorname{ev}_{\\mathrm{ord}}(f;a)=\\sum_{\\alpha\\in S}\\iota(c_\\alpha)a_1^{\\alpha_1}\\cdots a_k^{\\alpha_k}\n\\quad (a\\in A^k).\n$$\n将标量零多项式的集合定义为\n$$\nN_R^{(k)}(A)=\\{f\\in R[x_1,\\ldots,x_k]\\mid \\operatorname{ev}_{\\mathrm{ord}}(f;a)=0\\ \\text{对每个 }a\\in A^k\\text{ 都成立}\\}.\n$$\n$N_R^{(k)}(A)$ 是否总是 $R[x_1,\\ldots,x_k]$ 的理想？",
+          "title": "按固定顺序求值的标量零多项式是否构成理想？",
+          "value": "若零多项式集合构成理想，多项式乘法就能传到诱导相同函数的等价类上。原题询问在按固定顺序求值时，这一商环构造是否适用于每个非交换代数。"
+        }
+      }
+    }
+  }
 }
